@@ -63,7 +63,7 @@ export default function ShowAllAppoint()
 
 
     return (
-        <div>
+        <div className='overflow-x-hidden'>
            {/* <div>
                 <Header />
             </div> */}
@@ -101,7 +101,7 @@ export default function ShowAllAppoint()
                 </div>
             </div>
 
-            <div id="scrollableDiv" className="table-responsive" style={{ height: "70vh", overflow: "auto" }}>
+            <div id="scrollableDiv" className="table-responsive" style={{ height: "95vh", overflowY: "auto" , overflowX:"hidden" }}>
                 <InfiniteScroll
                     dataLength={allAppointments.length}
                     // dataLength={0}
