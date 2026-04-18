@@ -175,6 +175,8 @@ export default function ShowPatientDetails()
         Patient List
       </div>
 
+      
+
       <div className="table-responsive table-bordered table-sm">
         <table className='table table-striped table-bordered'>
           <thead className="table-secondary">

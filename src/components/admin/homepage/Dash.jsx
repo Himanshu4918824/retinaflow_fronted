@@ -1,7 +1,11 @@
 import logo from "../../../assets/logo.png";
 import Header from "./Header";
+import { useNavigate } from "react-router-dom";
 
-export default function Dash() {
+export default function Dash() 
+{
+  const navigate=useNavigate();
+
   return (
     <div>
 

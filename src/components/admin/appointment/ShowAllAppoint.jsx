@@ -101,7 +101,7 @@ export default function ShowAllAppoint()
                 </div>
             </div>
 
-            <div id="scrollableDiv" className="table-responsive" style={{ height: "70vh", overflow: "auto" }}>
+            <div id="scrollableDiv" className="table-responsive bg-light" style={{ height: "100vh", overflow: "auto" }}>
                 <InfiniteScroll
                     dataLength={allAppointments.length}
                     // dataLength={0}
@@ -111,7 +111,7 @@ export default function ShowAllAppoint()
                     scrollableTarget="scrollableDiv"
                     endMessage={<p className="text-center text-muted">No more data to load</p>}
                 >
-                    <table className="table table-bordered table-sm">
+                    <table className="table table-bordered table-striped">
                         <thead className="table-secondary">
                             <tr>
                                 <th className="text-center">Seq</th>
@@ -149,7 +149,7 @@ export default function ShowAllAppoint()
                                             <td className="text-center">{item?.Time}</td>
                                             <td className="text-center">{item?.patient?.Phone}</td>
                                             <td className="text-center">
-                                                <button onClick={() => navigate(`/dashboard/${item.P_id}/${item.id}`)} className="bg-primary px-3 text-uppercase text-white rounded border border-0">View</button>
+                                                <button onClick={() => window.open(`/dashboard/${item.P_id}/${item.id}`, "_top")} className="bg-primary px-3 text-uppercase text-white rounded border border-0">View</button>
                                             </td>
                                         </tr>)
                                 })

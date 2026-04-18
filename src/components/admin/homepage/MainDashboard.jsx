@@ -19,6 +19,8 @@ export default function MainDashboard()
   const [city, setCity] = useState("Select-Branch")
   const socketURL = import.meta.env.VITE_socketURL || "http://localhost:8001/"
 
+  const [searchTerm, setSearchTerm] = useState("");
+
 
   useEffect(() => {
 
@@ -127,6 +129,8 @@ export default function MainDashboard()
     return null;
   };
 
+
+
   const renderModal = () => {
     if (!showDialog) return null;
 
@@ -155,14 +159,40 @@ export default function MainDashboard()
     );
   };
 
+
+  
+   /********** Searching Part*********************** */
+
+  const filteredAppointments = allTodayAppointments.filter((item) => {
+  const term = searchTerm.toLowerCase();
+
+  return (
+    item?.P_id?.toString().toLowerCase().includes(term) ||
+    item?.patient?.FullName?.toLowerCase().includes(term) ||
+    item?.patient?.Phone?.toLowerCase().includes(term) ||
+    item?.id?.toString().toLowerCase().includes(term)
+  );
+});
+
+
+/***************************************************** */
+
+
+
   return (<div>
 
    {/* <div>
       <Header />
     </div>  */}
 
-
+<div style={{display:'flex',alignItems:'center'}}>
     <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Patient Dashboard</h1>
+
+     <div style={{ display: 'flex', alignItems: 'center', background: "lightgrey", borderRadius: 25, margin: 0, marginLeft:'auto',marginRight:25 }}>
+            <i className="bi bi-search fs-4 ms-4" ></i>
+             <input type="text" placeholder="Search Here....."  value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} style={{width: '40%', height: 30, border: 0, marginLeft: 10, outline: 0, fontSize: 18, color: '#000', background: 'transparent'}}/>
+     </div>
+</div>
 
 
 
@@ -189,11 +219,18 @@ export default function MainDashboard()
           </select>
         </div>
 
+         
+          
+
+          
+          
+      
+
         {renderModal()}
       </div>
 
 
-      <div id="scrollableDiv" className="table-responsive" style={{ height: "70vh", overflow: "auto" }}>
+      <div id="scrollableDiv" className="table-responsive" style={{ height: "100vh", overflow: "auto" }}>
         <InfiniteScroll
           dataLength={allTodayAppointments.length}
           next={fetchMoreData}
@@ -203,7 +240,7 @@ export default function MainDashboard()
           endMessage={<p className="text-center text-muted">No more data to load</p>}
         >
 
-          <table className="table table-bordered table-sm">
+          <table className="table table-bordered table-sm table-striped">
             <thead className="table-secondary">
               <tr>
                 <th className="text-center">Seq</th>
@@ -223,7 +260,7 @@ export default function MainDashboard()
               {
                 allTodayAppointments.length > 0 ? (
 
-                  allTodayAppointments.map((item, i) => {
+                  filteredAppointments.map((item, i) => {
 
                     return (<tr key={i}>
                       <td className="text-center">{i + 1}</td>
@@ -248,7 +285,7 @@ export default function MainDashboard()
                       <td className="text-center">{item?.patient?.Phone}</td>
                       {/* <td className="text-center">{item.doctor.FullName} </td> */}
                       <td className="text-center">
-                        <button onClick={() => navigate(`/dashboard/${item.P_id}/${item.id}`)} className="bg-primary px-3 text-uppercase text-white rounded border border-0">View</button>
+                        <button onClick={() => window.open(`/dashboard/${item.P_id}/${item.id}`, "_top")} className="bg-primary px-3 text-uppercase text-white rounded border border-0">View</button>
                       </td>
                     </tr>
                     )

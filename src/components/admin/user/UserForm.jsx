@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Header from "../homepage/Header";
 import { postData } from "../../../services/FetchNodeAdminServices";
 
 export default function UserForm()
@@ -72,11 +71,11 @@ export default function UserForm()
 
 
     return(<div>
-        <div>
-            <Header/>
-        </div>
 
-        <div style={{ width: '100%', height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+         <h1 className="fw-bold m-1 p-1" style={{fontFamily:'Newsreader',textAlign:'center'}}>Add User</h1>
+            <hr style={{width:'95%',marginLeft:30}}/>
+
+        <div style={{ width: '100%', height: '90vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <div style={{ width: 700, height: 'auto', background: '#f7f1e3', margin: 10, padding: 10, borderRadius: 10 }}>
 
                  <div className="row">

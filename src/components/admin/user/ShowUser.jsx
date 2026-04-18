@@ -3,8 +3,11 @@ import { putData } from "../../../services/FetchNodeAdminServices";
 import Header from "../homepage/Header";
 import { useContext, useEffect, useState } from "react";
 import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
 
-export default function ShowUser() {
+export default function ShowUser() 
+{
+  const navigate=useNavigate();
 
   const [showDialog, setShowDialog] = useState(false);
   const { allUsers, getAllUser } = useContext(MainContext)
@@ -252,8 +255,8 @@ export default function ShowUser() {
     <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Show Users</h1>
     
 
-    <div className="table-responsive">
-      <table className="table table-bordered table-sm">
+    <div className="table-responsive bg-light">
+      <table className="table table-bordered table-sm table-striped">
         <thead className="table-secondary">
           <tr>
             <th className="text-center">Seq</th>
@@ -296,6 +299,10 @@ export default function ShowUser() {
           }
         </tbody>
       </table>
+    </div>
+
+    <div className="d-flex justify-content-center">
+      <button onClick={()=>navigate('/userform')} className="bg-primary rounded px-3 py-1 border-0">Add User</button>
     </div>
 
   </div>)

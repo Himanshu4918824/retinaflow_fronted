@@ -5,7 +5,8 @@ import Swal from "sweetalert2";
 
 import { useNavigate } from "react-router-dom";
 
-export default function AddDoctor() {
+export default function AddDoctor() 
+{
     const navigate = useNavigate();
 
 
@@ -88,14 +89,14 @@ export default function AddDoctor() {
         </div>
         */}
 
-            <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader',textAlign:'center'}}>Add Doctor</h1>
-            <hr style={{width:'95%',marginLeft:35}}/>
+            <h1 className="fw-bold m-1 p-1" style={{fontFamily:'Newsreader',textAlign:'center'}}>Add Doctor</h1>
+            <hr style={{width:'95%',marginLeft:30}}/>
 
         <div onClick={() => navigate('/displaydoctor')} style={{ marginLeft: '90%', marginTop: 7 }}>
             <button type="button" className="btn btn-secondary">Show Doctor List</button>
         </div>
 
-        <div style={{ width: '100%', height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 0 }}>
+        <div style={{ width: '100%', height: '90vh', display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 0 }}>
             <div style={{ width: 700, height: 'auto', background: '#f7f1e3', margin: 10, padding: 10, borderRadius: 10 }}>
 
                 <div className="row">

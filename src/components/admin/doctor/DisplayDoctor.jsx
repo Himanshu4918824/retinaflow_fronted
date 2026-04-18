@@ -270,8 +270,8 @@ export default function DisplayDoctor()
 
      <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Show Doctor</h1>
 
-    <div className="table-responsive">
-      <table className="table table-bordered table-sm">
+    <div className="table-responsive bg-light">
+      <table className="table table-bordered table-sm table-striped">
         <thead className="table-secondary">
           <tr>
             <th className="text-center">SNo.</th>
@@ -321,7 +321,7 @@ export default function DisplayDoctor()
       </table>
     </div>
     <div className="d-flex justify-content-center">
-      <button onClick={()=>navigate('/adddoctor')} className="bg-primary rounded px-3 py-1 border-0">Add Doctor</button>
+      <button onClick={()=>navigate('/adddoctor')} className="bg-primary rounded px-3 py-1 border-0 fs-6">Add Doctor</button>
     </div>
 
   </div>

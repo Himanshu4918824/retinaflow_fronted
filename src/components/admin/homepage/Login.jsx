@@ -14,7 +14,7 @@ export default function Login()
 
   useEffect(() => {
     if (DocId) {
-      navigate('/maindashboard')
+      navigate('/dash')
     }
   })
 
@@ -32,7 +32,7 @@ export default function Login()
       localStorage.setItem("designation", result.data.designation)
 
       if (result.id !== '') {
-        navigate('/maindashboard')
+        navigate('/dash')
       }
       else {
            Swal.fire({
@@ -59,7 +59,8 @@ export default function Login()
 
       <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
         <div className="card shadow p-4" style={{ width: "350px", borderRadius: "15px" }}>
-          <h3 className="text-center mb-4 text-primary">Modi Eye Care Login</h3>
+          <img src={''}></img>
+          <h3 className="text-center mb-4 text-primary"> Retina Flow Login</h3>
 
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
