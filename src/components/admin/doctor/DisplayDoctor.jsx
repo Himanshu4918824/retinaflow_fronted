@@ -35,6 +35,8 @@ export default function DisplayDoctor()
   const [uploadReport, setUploadReport] = useState('');
   /*******************************************************/
 
+  const [searchTerm,setSearchTerm]=useState('');
+
 
   const openDailog = (doctor) => {
     setShowDialog(true);
@@ -260,6 +262,18 @@ export default function DisplayDoctor()
       </div>)
   }
 
+  const filterData=allDoctors.map((item,i)=>{
+
+     const term = searchTerm.toLowerCase();
+
+     return(
+       item?.FullName?.toLowerCase().includes(term) ||
+       item?.Phone?.toLowerCase().includes(term) 
+     )
+    
+  })
+
+
 
   return (<div>
     {renderModal()}
@@ -268,7 +282,14 @@ export default function DisplayDoctor()
       <Header />
     </div>*/}
 
-     <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Show Doctor</h1>
+      <div style={{display:'flex',alignItems:'center'}}>
+        <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Show Doctor</h1>
+
+        <div style={{ display: 'flex', alignItems: 'center', background: "lightgrey", borderRadius: 25, margin: 0, marginLeft:'auto',marginRight:25 }}>
+          <i className="bi bi-search fs-4 ms-4" ></i>
+          <input type="text" placeholder="Search Here....."  value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} style={{width: '40%', height: 30, border: 0, marginLeft: 10, outline: 0, fontSize: 18, color: '#000', background: 'transparent'}}/>
+        </div>
+      </div>
 
     <div className="table-responsive bg-light">
       <table className="table table-bordered table-sm table-striped">

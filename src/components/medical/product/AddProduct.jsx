@@ -45,29 +45,7 @@ export default function AddProduct()
        
     }, [editData])
 
-    // const [status, setStataus] = useState('');
-   //  const [type, setType] = useState('');
-   // const [ask, setAsk] = useState('');
-   // const [unit1, setUnit1] = useState('');
-   // const [unit2, setUnit2] = useState('');
-   // const [decimal, setDecimal] = useState('');
-   // const [color, setColor] = useState('');
-   // const [item, setItem] = useState('');
-  //  const [salt, setSalt] = useState('');
-  //  const [category, setCategory] = useState('');
-  //  const [hsn, setHsn] = useState('');
-
-
- //   const [local, setLocal] = useState('');
- //   const [cental, setCentral] = useState('');
-   // const [rateA, setRateA] = useState('');
-   // const [igst, setIgst] = useState('');
-   // const [rateB, setRateB] = useState('');
-   // const [case2, setCase2] = useState('');
-   // const [csr, setCSR] = useState('');
-   // const [cost, setCost] = useState('');
-  //  const [rateC, setRateC] = useState('');
-  //  const [neg, setNeg] = useState('');
+   
 
    const [mrp, setMRP] = useState('');
    const [cgst, setCGST] = useState('');
@@ -80,38 +58,23 @@ export default function AddProduct()
         alert(1)
         var formData = new FormData()
 
-       // formData.append('status', status);
-       // formData.append('type', type);
+      
         formData.append('supplierId', supplierId);
         formData.append('name', product);
         formData.append('packing', packing);
-       // formData.append('askDose', ask);
-       // formData.append('unitPrimary', unit1);
-       // formData.append('unitSecondary', unit2);
-       // formData.append('decimal', decimal);
-       // formData.append('colorType', color);
-       // formData.append('itemType', item);
+       
         formData.append('company', company);
-       // formData.append('salt', salt);
-      //  formData.append('category', category);
-      //  formData.append('hsnSac', hsn);
-      //  formData.append('localName', local);
-      //  formData.append('centralName', cental);
+       
         formData.append('mrp', parseFloat(mrp));
-       // formData.append('rateA', rateA);
+       
         formData.append('ConvCASE', case1);
 
         formData.append('sgst', sgst);
-       // formData.append('rateA', rateA);
-      //  formData.append('igst', igst);
+      
         formData.append('Prate', prate);
-      //  formData.append('rateB', rateB);
-       // formData.append('ConvCAS', case2);
+     
         formData.append('cgst', cgst);
-       // formData.append('csr', csr);
-       // formData.append('cost', cost);
-       // formData.append('rateC', rateC);
-      //  formData.append('neg', neg);
+       
 
       formData.append('Tabs',tablet);
 
@@ -150,38 +113,17 @@ export default function AddProduct()
     }
 
 
-    function resetData() {
-      //  setStataus('');
-      //  setType('');
-      // setHide('');
+    function resetData()
+    {
+      
         setProduct('');
         setPacking('');
-     //  setAsk('');
-     //  setUnit1('')
-     //   setUnit2('');
-     //   setDecimal('');
-     //   setColor('');
-     //   setItem('');
         setCompany('');
-     //   setSalt('');
-     //   setCategory('');
-     //   setHsn('');
-     //   setLocal('');
-     //   setCentral('');
         setMRP('');
-     //   setRateA('');
         setCase1('');
         setSgst('');
-     //   setIgst('');
         setPRate('');
-    //    setRateB('');
-     //   setCase2('');
         setCGST('');
-     //   setCSR('');
-     //   setCost('');
-      //  setRateC('');
-      //  setNeg('');
-
       setTablet('')
 
     }
@@ -246,9 +188,9 @@ export default function AddProduct()
 
 
     return (<div>
-        <div>
+      {/*  <div>
             <Header />
-        </div>
+        </div>  */}
 
         <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center', height: '20' }} >
             Add Product

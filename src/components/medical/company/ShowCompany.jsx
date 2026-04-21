@@ -22,9 +22,9 @@ export default function ShowCompany()
     
     return(<div>
 
-        <div>
+       {/* <div>
             <Header/>
-        </div>
+        </div>  */}
 
          <div style={{ background: "lightgrey", textAlign: 'center', width: "100%", height: '30px', fontWeight: "bold", fontSize: 20 }}>
             Show Company

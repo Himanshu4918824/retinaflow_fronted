@@ -20,6 +20,8 @@ export default function ShowUser()
   const [staff, setStaff] = useState('');
   const [empStatus, setEmpStatus] = useState('');
 
+  const [searchTerm,setSearchTerm]=useState('')
+
   useEffect(() => {
     getAllUser();
   }, [])
@@ -245,6 +247,24 @@ export default function ShowUser()
   }
 
 
+   /********** Searching Part*********************** */
+
+  const filteredAppointments = allUsers.filter((item) => {
+  const term = searchTerm.toLowerCase();
+
+  return (
+
+    item?.FullName?.toLowerCase().includes(term) ||
+    item?.Phone?.toLowerCase().includes(term) 
+  );
+});
+
+
+/***************************************************** */
+
+
+
+
 
   return (<div>
     {renderModal()}
@@ -252,8 +272,14 @@ export default function ShowUser()
       <Header />
     </div>  */}
 
-    <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Show Users</h1>
-    
+    <div style={{display:'flex',alignItems:'center'}}>
+     <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Show Users</h1>
+
+     <div style={{ display: 'flex', alignItems: 'center', background: "lightgrey", borderRadius: 25, margin: 0, marginLeft:'auto',marginRight:25 }}>
+            <i className="bi bi-search fs-4 ms-4" ></i>
+             <input type="text" placeholder="Search Here....."  value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} style={{width: '40%', height: 30, border: 0, marginLeft: 10, outline: 0, fontSize: 18, color: '#000', background: 'transparent'}}/>
+     </div>
+   </div>
 
     <div className="table-responsive bg-light">
       <table className="table table-bordered table-sm table-striped">
@@ -272,7 +298,7 @@ export default function ShowUser()
           {
             allUsers.length > 0 ? (
 
-              allUsers.map((item, i) => {
+              filteredAppointments.map((item, i) => {
                 return (<tr key={i}>
 
                   <td className="text-center">{i + 1}</td>

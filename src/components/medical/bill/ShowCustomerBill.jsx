@@ -78,9 +78,9 @@ export default function ShowCustomerBill()
 
   return (
     <div id="printableBill" className="printArea">
-      <div>
+      {/*<div>
         <Header />
-      </div>
+      </div>  */}
       <div>
 
         <div style={{ background: "lightgrey", textAlign: 'center', width: "100%", height: '30px', fontWeight: "bold", fontSize: 20 }}>
