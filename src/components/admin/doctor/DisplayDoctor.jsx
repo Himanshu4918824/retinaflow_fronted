@@ -35,7 +35,7 @@ export default function DisplayDoctor()
   const [uploadReport, setUploadReport] = useState('');
   /*******************************************************/
 
-  const [searchTerm,setSearchTerm]=useState('');
+  const [searchTerm,setSearchTerm]=useState("");
 
 
   const openDailog = (doctor) => {
@@ -262,7 +262,7 @@ export default function DisplayDoctor()
       </div>)
   }
 
-  const filterData=allDoctors.map((item,i)=>{
+  const filterData=allDoctors.filter((item,i)=>{
 
      const term = searchTerm.toLowerCase();
 
@@ -311,7 +311,7 @@ export default function DisplayDoctor()
           {
             allDoctors.length > 0 ? (
 
-              allDoctors.map((item, i) => {
+              filterData.map((item, i) => {
                 return (<tr key={i}>
                   <td className="text-center">{i + 1}</td>
                   <td className="text-center">{item.FullName}</td>

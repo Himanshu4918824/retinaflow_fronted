@@ -12,6 +12,8 @@ export default function ShowPatientDetails()
   const [showModal, setShowModal] = useState(false)
   const [selectedPatient, setSelectedPatient] = useState({})
 
+  const [searchTerm,setSearchTerm]=useState("");
+
 
   useEffect(() => {
     getAllPatients()
@@ -62,6 +64,22 @@ export default function ShowPatientDetails()
     }
     setShowModal(false)
   }
+
+  
+  /********** Searching Part*********************** */
+
+  const filteredData = allPatients.filter((item) => {
+  const term = searchTerm.toLowerCase();
+
+  return (
+
+    item?.FullName?.toLowerCase().includes(term) ||
+    item?.Phone?.toLowerCase().includes(term) 
+  );
+});
+
+
+/***************************************************** */
 
 
 
@@ -171,9 +189,14 @@ export default function ShowPatientDetails()
         <Header />
       </div>*/}
 
-      <div style={{ textAlign: 'center', width: "100%", height: '50px', fontWeight: "bold", fontSize: 38, fontFamily:'newsreader',margin:4,padding:2 }} >
-        Patient List
-      </div>
+      <div style={{display:'flex',alignItems:'center'}}>
+    <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Patient List</h1>
+
+     <div style={{ display: 'flex', alignItems: 'center', background: "lightgrey", borderRadius: 25, margin: 0, marginLeft:'auto',marginRight:25 }}>
+            <i className="bi bi-search fs-4 ms-4" ></i>
+             <input type="text" placeholder="Search Here....."  value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} style={{width: '40%', height: 30, border: 0, marginLeft: 10, outline: 0, fontSize: 18, color: '#000', background: 'transparent'}}/>
+     </div>
+</div>
 
       
 
@@ -198,7 +221,7 @@ export default function ShowPatientDetails()
 
           <tbody className="table-group-divider">
             {allPatients.length > 0 ?
-              allPatients.map((item, i) => {
+              filteredData.map((item, i) => {
                 return (
                   <tr key={i}>
                     <td>{item.id}</td>

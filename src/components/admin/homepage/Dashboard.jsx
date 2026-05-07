@@ -19,6 +19,43 @@ export default function DashBoard()
   const { patientData, getPatientData, SetP_id, SetAid, DoctorDetail, getDoctorsDetail, changeStatus, getAptStatus } = useContext(MainContext);
   const { id, Aid } = useParams();
   const [status, setStatus] = useState("");
+
+
+  const [printModalOpen, setPrintModalOpen] = useState(false);
+  const [selectedPrintFields, setSelectedPrintFields] = useState({
+    complaints: true,
+    history: true,
+    diagnosis: true,
+    allegries: true,
+    report: true,
+    medicine: true,
+    vision: true,
+    refraction: true,
+    surgery: true,
+    investigation: true,
+    advice: true,
+    anterior: true,
+    posterior: true,
+  });
+
+  const openPrintModal = () => setPrintModalOpen(true);
+  const closePrintModal = () => setPrintModalOpen(false);
+
+
+  const togglePrintField = (field) => {
+    setSelectedPrintFields((prev) => ({ ...prev, [field]: !prev[field] }));
+  };
+
+
+  const handlePrint = () => {
+    if (!Object.values(selectedPrintFields).some(Boolean)) return;
+    closePrintModal();
+    setTimeout(() => {
+      window.print();
+    }, 200);
+  };
+
+
   useEffect(() => {
     getPatientData(`patient/v1/patient/${id}/${Aid}`);
     getDoctorsDetail(localStorage.getItem('doctorId'));
@@ -88,6 +125,8 @@ export default function DashBoard()
 
 
 
+
+
   return (
     <div>
       <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center' }} >
@@ -134,14 +173,14 @@ export default function DashBoard()
             </div>
           </div>
 
-          <div className="col-xs-12 col-lg-2">
+          <div className="col-xs-12 col-lg-1">
             <div className="input-group input-group-sm">
               <span className="input-group-text">Age</span>
               <input type="text" className="form-control" disabled value={patientData.Age || ""} />
             </div>
           </div>
 
-          <div className="col-xs-12 col-lg-2">
+          <div className="col-xs-12 col-lg-1">
             <div className="input-group input-group-sm">
               <span className="input-group-text">DOB:</span>
               <input type="text" className="form-control" disabled value={patientData.Dob || ""} />
@@ -194,8 +233,54 @@ export default function DashBoard()
             </div>
           </div>
 
+
+          <div className="col-xs-12 col-lg-4"></div>
+          
+          <div className="col-xs-12 col-lg-2">
+            <button className="btn btn-primary" onClick={openPrintModal}>
+              Print
+            </button>
+
+          </div>
+
         </div>
 
+        {printModalOpen && (
+          <div className="modal show d-flex" tabIndex="-1">
+            <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: 520, width: '92%' }}>
+              <div className="modal-content">
+                <div className="modal-header">
+                  <h5 className="modal-title">Select Fields Which You Want To Print</h5>
+                  <button type="button" className="btn-close" onClick={closePrintModal}></button>
+                </div>
+                <div className="modal-body">
+                  {Object.entries(selectedPrintFields).map(([field, checked]) => (
+                    <div key={field} className="form-check" style={{ margin: 4 }}>
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id={`${field}Check`}
+                        checked={checked}
+                        onChange={() => togglePrintField(field)}
+                      />
+                      <label className="form-check-label" htmlFor={`${field}Check`}>
+                        {field.charAt(0).toUpperCase() + field.slice(1)}
+                      </label>
+                    </div>
+                  ))}
+                </div>
+                <div className="modal-footer">
+                  <button type="button" className="btn btn-secondary" onClick={closePrintModal}>
+                    Cancel
+                  </button>
+                  <button type="button" className="btn btn-success" onClick={handlePrint} disabled={!Object.values(selectedPrintFields).some(Boolean)}>
+                    Print
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
 
         
@@ -225,15 +310,15 @@ export default function DashBoard()
         <div className="row">
 
           <div className="col-lg-4 col-sm-12">
-            <DoctorConcern onRefresh={refreshDashboard} />
+            <DoctorConcern onRefresh={refreshDashboard} selectedPrintFields={selectedPrintFields} />
           </div>
 
           <div className="col-lg-4 col-sm-12">
-            <PatientHistory onRefresh={refreshDashboard} />
+            <PatientHistory onRefresh={refreshDashboard} selectedPrintFields={selectedPrintFields} />
           </div>
 
           <div className="col-lg-4 col-sm-12">
-            <Patient onRefresh={refreshDashboard} />
+            <Patient onRefresh={refreshDashboard} selectedPrintFields={selectedPrintFields} />
           </div>
 
         </div>

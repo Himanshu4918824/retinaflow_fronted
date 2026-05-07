@@ -14,12 +14,13 @@ import Surgery from '../forms/Surgery';
 import "./MainPrint.css";
 
 
-export default function PatientHistory({ onRefresh }) 
+export default function PatientHistory({ onRefresh, selectedPrintFields }) 
 {
   const [showDialog, setShowDialog] = useState(false);                    //showDialog or showmodal ek h
   const [modalPage, setModalPage] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [printSection, setPrintSection] = useState(null);
+  const isPrintable = (sectionId) => selectedPrintFields ? selectedPrintFields[sectionId] : printSection === sectionId;
 
   const [modalWidth, setModalWidth] = useState(1000);
 
@@ -217,7 +218,7 @@ export default function PatientHistory({ onRefresh })
     </div>  */}
 
 
-    <div className={`${printSection === "medicines" ? "printable" : ""} table-responsive mb-3`}>
+    <div className={`${isPrintable("medicines") ? "printable" : "not-printable"} table-responsive mb-3`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c4f3d4ff", height: "27px" }} >
 
@@ -273,7 +274,7 @@ export default function PatientHistory({ onRefresh })
 
 
 
-    <div className={`print-section vision-section ${printSection === "vision" ? "printable" : ""}`}>
+    <div className={`print-section vision-section ${isPrintable("vision") ? "printable" : "not-printable"}`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#d5ddfaff", height: "27px" }} >
 
@@ -382,7 +383,7 @@ export default function PatientHistory({ onRefresh })
     </div>
 
 
-    <div className={`print-section ${printSection === "refraction" ? "printable" : ""}`}>
+    <div className={`print-section ${isPrintable("refraction") ? "printable" : "not-printable"}`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#af89f1ff", height: "27px" }} >
 
@@ -499,7 +500,7 @@ export default function PatientHistory({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "surgery" ? "printable" : ""}`}>
+    <div className={`print-section ${isPrintable("surgery") ? "printable" : "not-printable"}`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c4f3d4ff", height: "27px" }} >
         <h3 className="fs-6 fw-bold m-0">Surgery</h3>

@@ -13,9 +13,7 @@ import MainContext from "../../../context/MainContext";
 import "../homepage/MainPrint.css"
 
 
-
-
-export default function DoctorConcern({ onRefresh }) 
+export default function DoctorConcern({ onRefresh, selectedPrintFields }) 
 {
   const [showDialog, setShowDialog] = useState(false);                    //showDialog or showmodal ek h
   const [selectedID, setSelectedID] = useState(null);                    //showDialog or showmodal ek h
@@ -24,6 +22,7 @@ export default function DoctorConcern({ onRefresh })
   const { diagnosisList, histroy, complaint, PatientReports, allergies, deleteComplaint, deleteHistroy, deleteDiagnosis } = useContext(MainContext);
   const [printSection, setPrintSection] = useState(null);
   const doctor = [];
+  const isPrintable = (sectionId) => selectedPrintFields ? selectedPrintFields[sectionId] : printSection === sectionId;
   const openDialog = (e, id = null, index = null) => {
     setShowDialog(true);
     setSelectedID(id);
@@ -163,7 +162,7 @@ export default function DoctorConcern({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "complaints" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '10px', display: 'block' }}>
+    <div className={`print-section ${isPrintable("complaints") ? "printable" : "not-printable"} table-responsive mb-3`} style={{ marginBottom: '10px', display: 'block' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c5e1f4ff", height: "27px" }} >
 
@@ -211,7 +210,7 @@ export default function DoctorConcern({ onRefresh })
     </div>
 
 
-    <div className={`print-section ${printSection === "history" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '5px', display: 'block', }}>
+    <div className={`print-section ${isPrintable("history") ? "printable" : "not-printable"} table-responsive mb-3`} style={{ marginBottom: '5px', display: 'block', }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c8ebedff", height: "27px" }} >
 
@@ -303,7 +302,7 @@ export default function DoctorConcern({ onRefresh })
 */}
 
 
-    <div className={`print-section ${printSection === "diagnosis" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, marginTop: 10, overflowY: 'auto', display: 'block' }}>
+    <div className={`print-section ${isPrintable("diagnosis") ? "printable" : "not-printable"} table-responsive mb-3`} style={{ marginBottom: 10, marginTop: 10, overflowY: 'auto', display: 'block' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#e4dcbcff", height: "27px" }} >
 
@@ -353,7 +352,7 @@ export default function DoctorConcern({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "allegries" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: '10px' }}>
+    <div className={`print-section ${isPrintable("allegries") ? "printable" : "not-printable"} table-responsive mb-3`} style={{ marginBottom: '10px' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#f0d5d6ff", height: "27px" }} >
 
@@ -391,7 +390,7 @@ export default function DoctorConcern({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "report" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, overflowY: 'auto', display: 'block', maxHeight: "130px" }}>
+    <div className={`print-section ${isPrintable("report") ? "printable" : "not-printable"} table-responsive mb-3`} style={{ marginBottom: 10, overflowY: 'auto', display: 'block', maxHeight: "130px" }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#8596a8ff", height: "27px" }} >
 

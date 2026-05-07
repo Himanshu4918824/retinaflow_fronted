@@ -14,7 +14,7 @@ import "../homepage/MainPrint.css";
 
 
 
-export default function Patient({ onRefresh }) 
+export default function Patient({ onRefresh, selectedPrintFields }) 
 {
   const [showDialog, setShowDialog] = useState(false);                    //showDialog or showmodal ek h
   const [modalPage, setModalPage] = useState("");
@@ -22,6 +22,7 @@ export default function Patient({ onRefresh })
   const [activeDate, setActiveDate] = useState(anterior[0]?.created_at);
 
   const [printSection, setPrintSection] = useState(null);
+  const isPrintable = (sectionId) => selectedPrintFields ? selectedPrintFields[sectionId] : printSection === sectionId;
   const [index, setIndex] = useState(null);
   const activeRecord = anterior.find((rec) => rec.created_at === activeDate);
 
@@ -160,7 +161,7 @@ export default function Patient({ onRefresh })
 
 
 
-    <div className={`print-section ${printSection === "treatment" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, overflowY: 'auto', display: 'block' }}>
+    <div className={`print-section ${isPrintable("treatment") ? "printable" : "not-printable"} table-responsive mb-3`} style={{ marginBottom: 10, overflowY: 'auto', display: 'block' }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#f2b4b4ff", height: "27px" }} >
 
@@ -203,7 +204,7 @@ export default function Patient({ onRefresh })
       </div>
     </div>
 
-    <div className={`print-section ${printSection === "advice" ? "printable" : ""} table-responsive mb-3`} style={{ marginBottom: 10, }}>
+    <div className={`print-section ${isPrintable("advice") ? "printable" : "not-printable"} table-responsive mb-3`} style={{ marginBottom: 10, }}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#d9e1e9ff", height: "27px" }} >
 
@@ -247,7 +248,7 @@ export default function Patient({ onRefresh })
     </div>
 
 
-<div className={`print-section ${printSection === "anterior" ? "printable" : ""}`}>
+<div className={`print-section ${isPrintable("anterior") ? "printable" : "not-printable"}`}>
 
     <div className={` d-flex justify-content-between align-items-center w-100 mb-2 px-3`} style={{ background: "#ecc99aff", height: "27px" }} >
       <h3 className="fs-6 fw-bold m-0">Anterior</h3>
@@ -415,7 +416,7 @@ export default function Patient({ onRefresh })
 </div>
 
 
-<div className={`print-section ${printSection === "posterior" ? "printable" : ""}`}>
+<div className={`print-section ${isPrintable("posterior") ? "printable" : "not-printable"}`}>
 
     <div className={`d-flex justify-content-between align-items-center w-100 mb-2 px-3`} style={{ background: "#d4a7deff", height: "27px" }}>
       
