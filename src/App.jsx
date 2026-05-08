@@ -51,6 +51,7 @@ import ShowBill from "./components/medical/bill/ShowBill";
 import ShowCustomerBill from "./components/medical/bill/ShowCustomerBill";
 import PrintHeader from "./components/admin/homepage/PrintHeader";
 import Dash from "./components/admin/homepage/Dash";
+import OrganizationForm from "./components/admin/organization/OrganizationForm";
 
 
 function App() {
@@ -119,6 +120,8 @@ function App() {
             <Route element={<PrintHeader/>} path="/printheader"></Route>
 
             <Route element={<Dash/>} path="/dash"></Route>
+
+            <Route element={<OrganizationForm/>} path="/orgform"></Route>
 
           </Routes>
         </ContextProvider>
