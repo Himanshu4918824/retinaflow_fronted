@@ -63,6 +63,8 @@ export default function AddDoctor()
             });
         }
 
+        
+
     }
 
     function resetData() {

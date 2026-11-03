@@ -1,4 +1,4 @@
-import logo from "../../../assets/logo.png";
+import logo2 from "../../../assets/logo2.png";
 import Header from "./Header";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -20,7 +20,7 @@ export default function Dash()
         {/* Sidebar */}
         <div className="bg-light border-end p-3" style={{ width: "250px" }}>
 
-          <img src={logo} style={{width:50}}/> 
+          <img src={logo2} style={{width:70}}/> 
           <h5 className="fw-bold text-primary">EyeSoft</h5>
            <p className="text-muted small">Clinical Precision</p>
 

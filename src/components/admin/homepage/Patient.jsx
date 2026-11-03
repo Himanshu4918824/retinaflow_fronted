@@ -192,7 +192,7 @@ export default function Patient({ onRefresh, selectedPrintFields })
                   <td>{ safeValue(item.type) }</td>
                   <td>{ safeValue(item.message) }</td>
                   <td className="bi">
-                    <i className="bi bi-pencil" onClick={() => openDialog("Treatment", item.id)} style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
+                    <i className="bi bi-pencil" onClick={() => openDialog("Investigation", item.id)} style={{ fontSize: 18, marginLeft: 5, fontWeight: 'bolder', cursor: 'pointer' }}></i>
                     <i className="bi bi-trash3-fill" onClick={() =>{ deleteTreatment(item.id).then(() => onRefresh())}} style={{ fontSize: 18, marginLeft: 15, fontWeight: 'bolder', cursor: 'pointer' }}></i>
                   </td>
                 </tr>)

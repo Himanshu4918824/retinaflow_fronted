@@ -313,7 +313,7 @@ export default function DashBoard()
             <DoctorConcern onRefresh={refreshDashboard} selectedPrintFields={selectedPrintFields} />
           </div>
 
-          <div className="col-lg-4 col-sm-12">
+          <div className="col-lg-4 col-sm-12 patient-history-column">
             <PatientHistory onRefresh={refreshDashboard} selectedPrintFields={selectedPrintFields} />
           </div>
 

@@ -482,24 +482,24 @@ export default function Surgery({ index, onRefresh, onClose }) {
 
           <div className="row" style={{ marginTop: 10 }}>
              {!isEditMode && (
-            <div className="col-lg-3" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div className="col-lg-6" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
               <button onClick={handleSave} type="button" className="btn btn-primary">Save</button>
             </div>
               )}
 
-            <div className="col-lg-3" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div className="col-lg-6" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
               <button onClick={resetData} type="button" className="btn btn-primary">Cancel</button>
             </div>
 
              {isEditMode && (
-            <div className="col-lg-3" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div className="col-lg-6" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
               <button onClick={handleEditData} type="button" className="btn btn-primary">Edit</button>
             </div>
               )}
 
-            <div className="col-lg-3" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+           {/* <div className="col-lg-3" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
               <button type="submit" className="btn btn-primary">Create Template</button>
-            </div>
+            </div> */}
           </div>
 
         </div>

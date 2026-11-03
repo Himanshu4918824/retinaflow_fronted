@@ -210,7 +210,7 @@ export default function DisplayDoctor()
       doctorid: doctorId,
     }
 
-    const result = await deleteData(`doctor/api/v1/${id}`, { Authorization: localStorage.getItem('token') })
+    const result = await deleteData(`doctor/api/v1/${id}`, { Authorization: localStorage.getItem('token') ,body})
     if (result.status) {
       Swal.fire({
         position: "top-end",

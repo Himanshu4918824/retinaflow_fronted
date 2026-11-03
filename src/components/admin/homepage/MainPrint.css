@@ -118,4 +118,15 @@
     display: none !important;
   }
 
+  .row:has(.medicine-section.printable) > .patient-history-column {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .medicine-section.printable table {
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+
 }

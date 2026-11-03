@@ -46,6 +46,15 @@ export default function Login()
 
     } catch (error) {
       console.log(error)
+
+      Swal.fire({
+             position: "top-end",
+             icon: "error",
+             title: "Credentials Incorrect",
+             showConfirmButton: false,
+             timer: 2000
+           });
+
     }
 
   };
