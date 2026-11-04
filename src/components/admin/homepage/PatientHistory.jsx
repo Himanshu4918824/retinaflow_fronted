@@ -218,13 +218,13 @@ export default function PatientHistory({ onRefresh, selectedPrintFields })
     </div>  */}
 
 
-    <div className={`${isPrintable("medicines") ? "printable" : "not-printable"} table-responsive mb-3`}>
+    <div className={`print-section medicine-section ${isPrintable("medicine") ? "printable" : "not-printable"} table-responsive mb-3`}>
 
       <div className="d-flex justify-content-between align-items-center w-100 mb-2 px-3" style={{ background: "#c4f3d4ff", height: "27px" }} >
 
         <h3 className="fs-6 fw-bold m-0">Medicines</h3>
         <button className="btn p-0 border-0 bg-transparent" style={{ marginRight: 8 }}>
-          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("medicines")} />
+          <img src="/images/printer.png" alt="edit" style={{ width: 17 }} onClick={() => handlePrint("medicine")} />
           <img src="/images/pencil.png" alt="edit" style={{ width: 17, marginLeft: 10 }} onClick={() => openDialog("Medicines", null, 1200)} />
         </button>
 
