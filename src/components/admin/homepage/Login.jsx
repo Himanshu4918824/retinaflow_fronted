@@ -1,77 +1,71 @@
-import { useState } from "react";
-import Header from "./Header";
-import { useNavigate } from 'react-router-dom'
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { postData } from "../../../services/FetchNodeAdminServices";
 import Swal from "sweetalert2";
 
-export default function Login() 
-{
-  const navigate = useNavigate()
+export default function Login() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
-  const [DocId, setDocId] = useState(localStorage.getItem('doctorId'));
+  const [DocId, setDocId] = useState(localStorage.getItem("doctorId"));
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (DocId) {
-      navigate('/dash')
+    const token = localStorage.getItem("token");
+    if (DocId && token) {
+      navigate("/dash");
     }
-  })
+  }, [DocId, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
-      const data = {
-        email, password
-      }
-      const result = await postData('doctor/api/v1/login', data)
-      // console.log(result)
+      const data = { email, password };
+      const result = await postData("doctor/api/v1/login", data);
       const token = `Bearer ${result.data.token}`;
-      localStorage.setItem("token", token)
-      localStorage.setItem("doctorId", result.data.id)
-      localStorage.setItem("designation", result.data.designation)
+      localStorage.setItem("token", token);
+      localStorage.setItem("doctorId", result.data.id);
+      localStorage.setItem("designation", result.data.designation);
 
-      if (result.id !== '') {
-        navigate('/dash')
+      if (result.id !== "") {
+        navigate("/dash");
+      } else {
+        Swal.fire({
+          position: "top-end",
+          icon: "error",
+          title: "Credentials Incorrect",
+          showConfirmButton: false,
+          timer: 2000,
+        });
       }
-      else {
-           Swal.fire({
-             position: "top-end",
-             icon: "error",
-             title: "Credentials Incorrect",
-             showConfirmButton: false,
-             timer: 2000
-           });
-         }
-
     } catch (error) {
-      console.log(error)
-
+      console.log(error);
       Swal.fire({
-             position: "top-end",
-             icon: "error",
-             title: "Credentials Incorrect",
-             showConfirmButton: false,
-             timer: 2000
-           });
-
+        position: "top-end",
+        icon: "error",
+        title: "Credentials Incorrect",
+        showConfirmButton: false,
+        timer: 2000,
+      });
+    } finally {
+      setLoading(false);
     }
-
   };
 
   return (
-    <div>
-      <div>
-        <Header show="nav"/>
-      </div>
+    <div className="auth-page">
+      <div className="auth-page-body">
+        <div className="auth-card card-rf">
+          <div className="auth-brand text-center mb-3">
+            <span className="fw-bold fs-4 text-primary-rf">Retina Flow</span>
+          </div>
+          <h2 className="text-center mb-3">Login</h2>
+          <p className="text-center muted small mb-4">
+            Sign in to your account
+          </p>
 
-
-      <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
-        <div className="card shadow p-4" style={{ width: "350px", borderRadius: "15px" }}>
-          <img src={''}></img>
-          <h3 className="text-center mb-4 text-primary"> Retina Flow Login</h3>
-
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} noValidate>
             <div className="mb-3">
               <label className="form-label">Email address</label>
               <input
@@ -96,19 +90,23 @@ export default function Login()
               />
             </div>
 
-            <button type="submit" className="btn btn-primary w-100">
-              Login
+            <button
+              type="submit"
+              className="btn btn-primary-rf w-full mb-3"
+              disabled={loading}
+            >
+              {loading ? "Signing in..." : "Login"}
             </button>
           </form>
 
-          {/* <p className="text-center mt-3 mb-0">
-            Dont have an account? <a href="#">SignUp</a>
-          </p> */}
+          <p className="text-center small muted mt-2">
+            Don't have an account?{" "}
+            <a href="/signup" className="text-primary-rf fw-medium">
+              Sign up
+            </a>
+          </p>
         </div>
       </div>
-
     </div>
   );
 }
-
-

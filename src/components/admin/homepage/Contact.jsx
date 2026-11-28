@@ -1,107 +1,84 @@
-import Header from "./Header";
 import { useState } from "react";
 import { postData } from "../../../services/FetchNodeAdminServices";
 import Swal from "sweetalert2";
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
 
-    var [name, setName] = useState('');
-    var [email, setEmail] = useState('');
-    var [phone, setPhone] = useState('');
-    var [message, setMessage] = useState('');
-
-    const handleSubmitData = async () => {
-        //alert(1)
-        var body = { name: name, email: email, phone: phone, message: message }
-        var result = await postData('', body)
-
-        if (result.status) {
-            Swal.fire({
-                position: "top-end",
-                icon: "success",
-                title: "Query Successfully",
-                showConfirmButton: false,
-                timer: 2000
-            });
-
-        }
-
-        else {
-            Swal.fire({
-                position: "top-end",
-                icon: "error",
-                title: "Query not Successfully",
-                showConfirmButton: false,
-                timer: 2000
-            });
-
-        }
+  const handleSubmitData = async () => {
+    const body = { name, email, phone, message };
+    try {
+      const result = await postData("", body);
+      if (result.status) {
+        Swal.fire({ position: "top-end", icon: "success", title: "Message sent successfully", showConfirmButton: false, timer: 2000 });
+      } else {
+        Swal.fire({ position: "top-end", icon: "error", title: "Message could not be sent", showConfirmButton: false, timer: 2000 });
+      }
+    } catch (err) {
+      console.error(err);
+      Swal.fire({ position: "top-end", icon: "error", title: "Something went wrong", showConfirmButton: false, timer: 2000 });
     }
+  };
 
+  return (
+    <div className="contact-page">
+      <div className="contact-hero">
+        <h1>Contact Us</h1>
+      </div>
 
-
-    return (<div>
-        <div>
-            <Header />
-        </div>
-
-        <div style={{ background: 'lightgrey', color: 'black', width: '100%', height: 250, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', marginBottom: 40, textAlign: 'center' }}>
-
-            <div style={{ fontSize: '2.2rem', fontWeight: 500, letterSpacing: 1.2 }}>CONTACT US</div>
-
-        </div>
-
-        <div style={{ textAlign: 'center', marginTop: 40 }}>
-            <div style={{ fontSize: 20, fontWeight: 500 }}>Addresses:</div>
-            <div style={{ fontSize: 16, letterSpacing: 0.5, marginTop: 3, marginLeft: 25 }}><b>Head office:-</b>Madav plaza,Huzrat chowraya, Gwalior</div>
-            <div style={{}}>Gwalior MP-474008</div>
-            <div style={{ fontSize: 16, letterSpacing: 0.5, marginTop: 5 }}><b>Admin office:-</b>Madav plaza,Huzrat chowraya, Gwalior</div>
-            <div style={{}}>Gwalior MP-474008</div>
-
-        </div>
-
-
-
-
-
-        <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: 30, marginBottom: 20, textAlign: 'center' }}>
-
-            <div>
-                <i className="bi bi-envelope-fill fs-5"><div>modieyecaregroup@gmail.com</div></i>
+      <div className="contact-content">
+        <div className="contact-info card-rf">
+          <h3>Addresses</h3>
+          <div className="mb-3">
+            <p className="fw-medium">Head Office</p>
+            <p className="muted small">Madav plaza, Hazrat Chowraya, Gwalior</p>
+            <p className="muted small">Gwalior MP-474008</p>
+          </div>
+          <div className="mb-3">
+            <p className="fw-medium">Admin Office</p>
+            <p className="muted small">Madav plaza, Hazrat Chowraya, Gwalior</p>
+            <p className="muted small">Gwalior MP-474008</p>
+          </div>
+          <div className="d-flex gap-3">
+            <div className="contact-chip">
+              <i className="bi bi-envelope-fill"></i>
+              <span>modieyecaregroup@gmail.com</span>
             </div>
-
-            <div>
-                <i className="bi bi-telephone-fill fs-5"><div> +91 7610228113</div></i>
+            <div className="contact-chip">
+              <i className="bi bi-telephone-fill"></i>
+              <span>+91 7610228113</span>
             </div>
-
+          </div>
         </div>
 
-        <hr></hr>
-
-
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 40, marginBottom: 40 }}>
-            <div style={{ width: 500, height: 'auto', background: "#f7f1e3", padding: 10, margin: 10 }}>
-                <div className="mb-3">
-                    <input type="text" className="form-control" placeholder="Enter Name....." value={name} onChange={(e) => setName(e.target.value)} />
-                </div>
-
-                <div className="mb-3">
-                    <input type="text" className="form-control" placeholder="Enter Phone No ....." value={phone} onChange={(e) => setPhone(e.target.value)} />
-                </div>
-
-                <div className="mb-3">
-                    <input type="email" className="form-control" placeholder="Enter Email....." value={email} onChange={(e) => setEmail(e.target.value)} />
-                </div>
-
-                <div className="mb-3">
-                    <input type="text" className="form-control" placeholder="Enter Message....." value={message} onChange={(e) => setMessage(e.target.value)} />
-                </div>
-
-                <div className="mb-3" onClick={handleSubmitData} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                    <button type="button" className="btn btn-primary" >Submit</button>
-                </div>
-
-            </div>
+        <div className="contact-form card-rf">
+          <div className="card-header-rf">Send a Message</div>
+          <div className="card-body-rf">
+            <form onSubmit={(e) => { e.preventDefault(); handleSubmitData(); }} noValidate>
+              <div className="mb-3">
+                <label className="form-label">Name</label>
+                <input type="text" className="form-control" placeholder="Enter your name" value={name} onChange={(e) => setName(e.target.value)} required />
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Phone No.</label>
+                <input type="tel" className="form-control" placeholder="Enter phone number" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Email</label>
+                <input type="email" className="form-control" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              </div>
+              <div className="mb-4">
+                <label className="form-label">Message</label>
+                <textarea className="form-control" placeholder="Enter your message" rows="4" value={message} onChange={(e) => setMessage(e.target.value)} required />
+              </div>
+              <button type="submit" className="btn btn-primary-rf">Submit</button>
+            </form>
+          </div>
         </div>
-    </div>)
+      </div>
+    </div>
+  );
 }

@@ -1,8 +1,181 @@
-body {
-    zoom: 0.9;
+/* ============================================================
+   Retina Flow - Base Styles
+   Imports the design system and sets global base rules
+   ============================================================ */
+@import "./styles/design-system.css";
+@import "./styles/patient.css";
+
+html, body, #root {
+  height: 100%;
 }
 
-.modal {
-    zoom: 1.1 !important; /* Fix mouse events */
-    transform: scale(1) !important; /* Extra safety */
+/* Keep Bootstrap's container from clashing with our layout on full-width pages */
+.container {
+  max-width: 100%;
 }
+
+/* Hide scrollbar for clean look while keeping scroll functionality */
+.hide-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.hide-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.hide-scrollbar::-webkit-scrollbar-thumb { background: var(--rf-border); border-radius: 3px; }
+.hide-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--rf-border-hover); }
+
+/* Focus visible for accessibility */
+*:focus-visible { outline: 2px solid var(--rf-primary); outline-offset: 2px; }
+
+/* Print-friendly tweaks (kept minimal) */
+@media print {
+  .noPrint, .no-print { display: none !important; }
+  body { background: #fff; zoom: 1; }
+  .modal { zoom: 1 !important; transform: scale(1) !important; }
+}
+
+/* ============================================================
+   Page wrappers & section headers
+   ============================================================ */
+.appointments-page,
+.profile-page,
+.contact-page,
+.patient-record-page {
+  min-height: 100vh;
+  background: var(--rf-bg-body);
+  padding: 1.5rem;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.appointments-header,
+.profile-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.appointments-header h2,
+.profile-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.contact-hero {
+  background: var(--rf-primary);
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+  border-radius: var(--rf-radius-lg);
+  margin-bottom: 1.5rem;
+}
+
+.contact-hero h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #fff;
+}
+
+.contact-content {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .contact-content { grid-template-columns: 1fr 1fr; }
+}
+
+.contact-info,
+.contact-form {
+  background: var(--rf-bg-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-md);
+  box-shadow: var(--rf-shadow-sm);
+}
+
+.contact-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--rf-secondary-light);
+  border-radius: var(--rf-radius);
+  color: var(--rf-text-primary);
+  font-size: 0.9rem;
+}
+.contact-chip i {
+  color: var(--rf-primary);
+  font-size: 1.1rem;
+}
+
+/* ============================================================
+   Section cards - used in patient dashboard & record pages
+   ============================================================ */
+.rf-section-card {
+  background: var(--rf-bg-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-lg);
+  box-shadow: var(--rf-shadow-sm);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--rf-border);
+  background: var(--rf-secondary-light);
+}
+
+.rf-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rf-text-primary);
+  margin: 0;
+}
+
+.rf-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rf-section-body {
+  padding: 1.25rem;
+  background: var(--rf-bg-surface);
+}
+
+/* ============================================================
+   Auth pages (Login / Signup) - full screen, responsive
+   ============================================================ */
+.auth-page {
+  min-height: 100vh;
+  width: 100vw;
+  background: var(--rf-bg-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-x: hidden;
+}
+
+.auth-page-body {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+@media (min-width: 576px) {
+  .auth-page-body { justify-content: center; }
+}
+

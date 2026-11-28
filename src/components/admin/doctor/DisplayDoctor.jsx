@@ -1,5 +1,4 @@
 import { useState, useRef } from "react";
-import Header from "../homepage/Header";
 import { useNavigate } from "react-router-dom";
 import { currentDate, deleteData, putData } from "../../../services/FetchNodeAdminServices";
 import Swal from "sweetalert2";
@@ -7,40 +6,32 @@ import { useContext } from "react";
 import MainContext from "../../../context/MainContext";
 import { useEffect } from "react";
 
-// eske andr handle submit ka function bna de jo add doctor krne k liye ho or doctordialog mai edit button and delete button condational render krvnae hai mtlb agr doctor id hai to edit or delete show krna hai agr nhi hai to add doctor ka button show krna hai
-
-export default function DisplayDoctor() 
-{
+export default function DisplayDoctor() {
   const { getAllDoctors, allDoctors } = useContext(MainContext);
-
 
   useEffect(() => {
     getAllDoctors();
-  }, [])
+  }, []);
 
   const navigate = useNavigate();
   const [showDialog, setShowDialog] = useState(false);
   const fileInputRef = useRef(null);
 
-  /******************Doctor Action *******************/
-  const [doctorId, setDoctorId] = useState('')
-  const [name, setName] = useState('');
-  const [department, setDepartment] = useState('');
-  const [designation, setDesignation] = useState('');
-  const [mobile, setMobile] = useState('');
-  const [email, setEmail] = useState('');
-  const [address, setAddrss] = useState('');
-  const [state, setState] = useState('');
-  const [city, setCity] = useState('');
-  const [uploadReport, setUploadReport] = useState('');
-  /*******************************************************/
+  const [doctorId, setDoctorId] = useState("");
+  const [name, setName] = useState("");
+  const [department, setDepartment] = useState("");
+  const [designation, setDesignation] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddrss] = useState("");
+  const [state, setState] = useState("");
+  const [city, setCity] = useState("");
+  const [uploadReport, setUploadReport] = useState("");
 
-  const [searchTerm,setSearchTerm]=useState("");
-
+  const [searchTerm, setSearchTerm] = useState("");
 
   const openDailog = (doctor) => {
     setShowDialog(true);
-    // console.log(doctor)
     setDoctorId(doctor?.id);
     setName(doctor?.FullName);
     setDepartment(doctor?.Department);
@@ -51,300 +42,280 @@ export default function DisplayDoctor()
     setState(doctor?.State);
     setCity(doctor?.City);
     setUploadReport(doctor?.uploadReport || "");
-  }
+  };
 
   const closeDailog = () => {
-    setShowDialog(false)
-  }
-
+    setShowDialog(false);
+  };
 
   const DoctorForm = () => {
-    // console.log(doctorId)
     return (
-      <>
-        <div style={{ width: '100%' }}>
-          <div style={{ width: '100%', background: '#f7f1e3', padding: 10, borderRadius: 10 }}>
-
-            <div className="row">
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="form-label fw-bold ms-3">Full Name</label>
-                <input value={name} onChange={(e) => setName(e.target.value)} type="text" className="form-control" placeholder="Enter Full Name" />
-              </div>
-
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="form-label fw-bold ms-3">Department</label>
-                <input value={department} onChange={(e) => setDepartment(e.target.value)} type="text" className="form-control" placeholder="Enter Department Name" />
-              </div>
-
-            </div>
-
-
-            <div className="row">
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="form-label fw-bold ms-3">Designation</label>
-                <input value={designation} onChange={(e) => setDesignation(e.target.value)} type="text" className="form-control" placeholder="Enter Designation Name" />
-              </div>
-
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="form-label fw-bold ms-3">Mobile no.</label>
-                <input value={mobile} onChange={(e) => setMobile(e.target.value)} type="text" className="form-control" placeholder="Enter Mobile no." />
-              </div>
-
-            </div>
-
-
-            <div className="row">
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="form-label fw-bold ms-3">Email</label>
-                <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" className="form-control" placeholder="Enter Email Address" />
-              </div>
-
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="form-label fw-bold ms-3">Address</label>
-                <textarea rows='1' value={address} onChange={(e) => setAddrss(e.target.value)} type="text" className="form-control" placeholder="Enter Address" />
-              </div>
-
-            </div>
-
-
-            <div className="row">
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="form-label fw-bold ms-3">State</label>
-                <input value={state} onChange={(e) => setState(e.target.value)} type="text" className="form-control" placeholder="Enter State" />
-              </div>
-
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="form-label fw-bold ms-3">City</label>
-                <input value={city} onChange={(e) => setCity(e.target.value)} type="text" className="form-control" placeholder="Enter City" />
-              </div>
-            </div>
-
-            <div className="row">
-              <div className="col-lg-6 col-xs-12 mb-3">
-                <label className="from-control m-1 ms-3 fw-bold ms-3" style={{ fontSize: 18 }}>Upload Report</label>
-                <input ref={fileInputRef} className="form-control" type="file" id="formFile" onChange={(e) => setUploadReport(e.target.files[0])} />
-              </div>
-            </div>
-
-
-            <div className="row mt-3">
-              <div className="col-6 d-flex justify-content-center">
-                <button onClick={() => handleEditSubmit(doctorId)} type="button" className="btn btn-primary">Edit</button>
-              </div>
-
-              <div className="col-6 d-flex justify-content-center">
-                <button onClick={handleDeleteDoctor} type="button" className="btn btn-primary">Delete</button>
-              </div>
-
-            </div>
-
-
+      <div className="modal-overlay-rf" onClick={closeDailog}>
+        <div className="modal-rf" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-header-rf">
+            <h5>{doctorId ? "Edit Doctor" : "Add Doctor"}</h5>
+            <button className="btn-close-rf" onClick={closeDailog}>
+              &times;
+            </button>
           </div>
-
+          <div className="modal-body-rf">
+            <div className="mb-3">
+              <label className="form-label">Full Name</label>
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                type="text"
+                className="form-control"
+                placeholder="Enter Full Name"
+                required
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Department</label>
+              <input
+                value={department}
+                onChange={(e) => setDepartment(e.target.value)}
+                type="text"
+                className="form-control"
+                placeholder="Enter Department Name"
+                required
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Designation</label>
+              <input
+                value={designation}
+                onChange={(e) => setDesignation(e.target.value)}
+                type="text"
+                className="form-control"
+                placeholder="Enter Designation Name"
+                required
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Mobile no.</label>
+              <input
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                type="text"
+                className="form-control"
+                placeholder="Enter Mobile no."
+                required
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Email</label>
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                type="email"
+                className="form-control"
+                placeholder="Enter Email"
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Address</label>
+              <input
+                value={address}
+                onChange={(e) => setAddrss(e.target.value)}
+                type="text"
+                className="form-control"
+                placeholder="Enter Address"
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">State</label>
+              <input
+                value={state}
+                onChange={(e) => setState(e.target.value)}
+                type="text"
+                className="form-control"
+                placeholder="Enter State"
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">City</label>
+              <input
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                type="text"
+                className="form-control"
+                placeholder="Enter City"
+              />
+            </div>
+          </div>
+          <div className="modal-footer-rf">
+            <button
+              type="button"
+              className="btn-rf btn-ghost-rf"
+              onClick={closeDailog}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn-rf btn-primary-rf"
+              onClick={handleSubmit}
+              disabled={loading}
+            >
+              {loading ? "Saving..." : doctorId ? "Update Doctor" : "Add Doctor"}
+            </button>
+          </div>
         </div>
-      </>)
-  }
+      </div>
+    );
+  };
 
+  const [loading, setLoading] = useState(false);
 
-  const handleEditSubmit = async (id) => {
-    const body = {
-      'FullName': name,
-      'Department': department,
-      'Designation': designation,
-      'Phone': mobile,
-      'email': email,
-      'Address': address,
-      'State': state,
-      'City': city,
-      'uploadReport': uploadReport,
-      'updated_at': currentDate(),
-    }
+  const handleSubmit = async () => {
+    setLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append("FullName", name);
+      formData.append("Department", department);
+      formData.append("Designation", designation);
+      formData.append("Phone", mobile);
+      formData.append("email", email);
+      formData.append("Address", address);
+      formData.append("State", state);
+      formData.append("City", city);
+      if (uploadReport) formData.append("uploadReport", uploadReport);
 
-    const response = await putData(`doctor/api/v1/${id}`, body);
-    if (response.status) {
-      Swal.fire({
-        position: "top-end",
-        icon: "success",
-        title: "Doctor Edit Submit Successfully",
-        showConfirmButton: false,
-        timer: 2000
-      });
-    }
-
-    else {
-      Swal.fire({
-        position: "top-end",
-        icon: "error",
-        title: "Your work has been not saved",
-        showConfirmButton: false,
-        timer: 2000
-      });
-    }
-
-    getAllDoctors();
-
-  }
-
-
-  const handleDeleteDoctor = async () => {
-
-    Swal.fire({
-      title: "Do you want to Delete the category?",
-      showDenyButton: true,
-      showCancelButton: true,
-      confirmButtonText: "delete",
-      denyButtonText: `Don't delete`
-    }).then((result) => {
-      /* Read more about isConfirmed, isDenied below */
-      if (result.isConfirmed) {
-        DoctorDelete()
-
-      } else if (result.isDenied) {
-        Swal.fire("Category not change", "", "info");
+      if (doctorId) {
+        await putData(`doctor/v1/update/${doctorId}`, formData);
+        Swal.fire({ position: "top-end", icon: "success", title: "Doctor updated", showConfirmButton: false, timer: 2000 });
+      } else {
+        await postData("doctor/v1/create", formData);
+        Swal.fire({ position: "top-end", icon: "success", title: "Doctor added", showConfirmButton: false, timer: 2000 });
       }
-    });
-  }
-
-  const DoctorDelete = async () => {
-    const body = {
-      doctorid: doctorId,
+      closeDailog();
+      getAllDoctors();
+    } catch (err) {
+      console.error(err);
+      Swal.fire({ position: "top-end", icon: "error", title: "Save failed", showConfirmButton: false, timer: 2000 });
+    } finally {
+      setLoading(false);
     }
-
-    const result = await deleteData(`doctor/api/v1/${id}`, { Authorization: localStorage.getItem('token') ,body})
-    if (result.status) {
-      Swal.fire({
-        position: "top-end",
-        icon: "success",
-        title: "Doctor Delete Successfully",
-        showConfirmButton: false,
-        timer: 2000
-      });
-    }
-    else {
-      Swal.fire({
-        position: "top-end",
-        icon: "error",
-        title: "Your work has been saved",
-        showConfirmButton: false,
-        timer: 2000
-      });
-    }
-
-  }
-
-
-
+  };
 
   const renderModal = () => {
     if (!showDialog) return null;
+    return <>{DoctorForm()}</>;
+  };
 
+  const filterData = allDoctors.filter((item) => {
+    const term = searchTerm.toLowerCase();
     return (
-      <div>
-        <div className="modal show d-flex" tabIndex="-1">
-          <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: 720, width: "92%", minHeight: 100 }} >
-            <div className="modal-content" style={{ minHeight: 400, height: 'auto', width: 820 }}>
-              <div className="modal-header h4">
-                Add Doctor
-                <button type="button" className="btn-close" onClick={closeDailog}></button>
-              </div>
+      item?.FullName?.toLowerCase().includes(term) ||
+      item?.Phone?.toLowerCase().includes(term)
+    );
+  });
 
-              <div className="modal-body">
-                {/* {DoctorForm()} */}
-                <DoctorForm />
-              </div>
+  return (
+    <div>
+      {renderModal()}
 
-            </div>
-          </div>
+      {/* Page header */}
+      <div className="d-flex flex-wrap align-items-center justify-between mb-4 gap-3">
+        <div>
+          <h2 className="mb-0">Doctors</h2>
+          <p className="muted small">Manage doctor records</p>
         </div>
-        {/* Overlay */}
-        <div className="modal-backdrop fade show" style={{ width: '100%', height: '100%' }}></div>
 
-      </div>)
-  }
-
-  const filterData=allDoctors.filter((item,i)=>{
-
-     const term = searchTerm.toLowerCase();
-
-     return(
-       item?.FullName?.toLowerCase().includes(term) ||
-       item?.Phone?.toLowerCase().includes(term) 
-     )
-    
-  })
-
-
-
-  return (<div>
-    {renderModal()}
-
-    {/*<div>
-      <Header />
-    </div>*/}
-
-      <div style={{display:'flex',alignItems:'center'}}>
-        <h1 className="fw-bold m-2 p-2" style={{fontFamily:'Newsreader'}}>Show Doctor</h1>
-
-        <div style={{ display: 'flex', alignItems: 'center', background: "lightgrey", borderRadius: 25, margin: 0, marginLeft:'auto',marginRight:25 }}>
-          <i className="bi bi-search fs-4 ms-4" ></i>
-          <input type="text" placeholder="Search Here....."  value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} style={{width: '40%', height: 30, border: 0, marginLeft: 10, outline: 0, fontSize: 18, color: '#000', background: 'transparent'}}/>
+        <div className="input-group d-flex w-auto">
+          <i className="bi bi-search text-muted"></i>
+          <input
+            type="text"
+            placeholder="Search doctor name or phone..."
+            className="form-control"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
         </div>
+
+        <button
+          className="btn-rf btn-primary-rf"
+          onClick={() => {
+            setDoctorId("");
+            setName(""); setDepartment(""); setDesignation("");
+            setMobile(""); setEmail(""); setAddress(""); setState("");
+            setCity(""); setUploadReport("");
+            setShowDialog(true);
+          }}
+        >
+          <i className="bi bi-person-plus"></i> Add Doctor
+        </button>
       </div>
 
-    <div className="table-responsive bg-light">
-      <table className="table table-bordered table-sm table-striped">
-        <thead className="table-secondary">
-          <tr>
-            <th className="text-center">SNo.</th>
-            <th className="text-center">Doctor Name</th>
-            <th className="text-center">Department</th>
-            <th className="text-center">Designation</th>
-            <th className="text-center">Mobile no.</th>
-            <th className="text-center">Email</th>
-            <th className="text-center">Address</th>
-            <th className="text-center">State</th>
-            <th className="text-center">City</th>
-            <th className="text-center">Edit Data</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            allDoctors.length > 0 ? (
-
-              filterData.map((item, i) => {
-                return (<tr key={i}>
-                  <td className="text-center">{i + 1}</td>
-                  <td className="text-center">{item.FullName}</td>
-                  <td className="text-center">{item.Department}</td>
-                  <td className="text-center">{item.Designation}</td>
-                  <td className="text-center">{item.Phone}</td>
-                  <td className="text-center">{item.email}</td>
-                  <td className="text-center">{item.Address}</td>
-                  <td className="text-center">{item.State}</td>
-                  <td className="text-center">{item.City} </td>
-                  <td className="text-center">
-                    <button onClick={() => openDailog(item)} className="bg-warning px-3 text-uppercase text-white rounded border border-0" data-bs-toggle="modal" data-bs-target="#exampleModal">Update</button>
+      <div className="table-responsive-rf">
+        <table className="table-rf">
+          <thead>
+            <tr>
+              <th style={{ width: 50 }}>SNo.</th>
+              <th>Doctor Name</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Mobile no.</th>
+              <th>Email</th>
+              <th>Address</th>
+              <th>State</th>
+              <th>City</th>
+              <th style={{ width: 120 }}>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allDoctors.length > 0 ? (
+              filterData.map((item, i) => (
+                <tr key={i}>
+                  <td>{i + 1}</td>
+                  <td>{item.FullName}</td>
+                  <td>{item.Department}</td>
+                  <td>{item.Designation}</td>
+                  <td>{item.Phone}</td>
+                  <td>{item.email}</td>
+                  <td>{item.Address}</td>
+                  <td>{item.State}</td>
+                  <td>{item.City}</td>
+                  <td>
+                    <div className="d-flex gap-2 justify-content-center">
+                      <button
+                        className="btn-rf btn-outline-rf btn-sm"
+                        onClick={() => openDailog(item)}
+                      >
+                        Update
+                      </button>
+                      <button
+                        className="btn-rf btn-danger-rf btn-sm"
+                        onClick={() => {
+                          if (
+                            window.confirm("Delete this doctor?")
+                          ) {
+                            deleteData(`doctor/v1/delete/${item.id}`).then(() => {
+                              getAllDoctors();
+                            });
+                          }
+                        }}
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </td>
                 </tr>
-                )
-              }
-              )
-            )
-              : (
-                <tr>
-                  <td colSpan="10" className="text-center">
-                    No Data Available
-                  </td>
-                </tr>
-              )
-          }
-        </tbody>
-      </table>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={10} className="text-center py-4">
+                  <div className="empty-state-rf" style={{ padding: 1 }}>
+                    <i className="bi bi-people"></i>
+                    <p className="mb-0">No doctors found</p>
+                  </div>
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div className="d-flex justify-content-center">
-      <button onClick={()=>navigate('/adddoctor')} className="bg-primary rounded px-3 py-1 border-0 fs-6">Add Doctor</button>
-    </div>
-
-  </div>
-  )
+  );
 }

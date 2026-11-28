@@ -1,78 +1,63 @@
-import { useContext } from "react";
-import Header from "../../admin/homepage/Header";
+import { useContext, useEffect } from "react";
 import MainContext from "../../../context/MainContext";
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
+export default function ShowProduct() {
+  const navigate = useNavigate();
+  const { product, getAllProduct } = useContext(MainContext);
 
-export default function ShowProduct()
-{
-  const navigate=useNavigate();
+  useEffect(() => { getAllProduct(); }, []);
 
+  const handleNavigateData = (item) => {
+    navigate("/addproduct", { state: { product: [item], show: "edit" } });
+  };
 
-  const handleNavigateData=(item)=>{
-    navigate('/addproduct',{ state: { product: [item], show:'edit' } })
-  }
-
-
-
-      const { product, getAllProduct } = useContext(MainContext);
-
-    useEffect(() => {
-      getAllProduct();
-      // console.log(product)
-      }, [])
-
-    return(<div>
-       {/* <div>
-            <Header/>
-        </div> */}
-
-         <div style={{ background: "lightgrey", textAlign: 'center', width: "100%", height: '30px', fontWeight: "bold", fontSize: 20 }}>
-            Show Medicine
+  return (
+    <div className="appointments-page">
+      <div className="appointments-header">
+        <div>
+          <h2>Products</h2>
+          <p className="muted small">Manage medicine inventory</p>
         </div>
+      </div>
 
-         <div className="table-responsive">
-           <table className="table table-bordered table-sm">
-            <thead className="table-secondary">
-              <tr>
-                <th className="text-center">Seq</th>
-                <th className="text-center">Medicine Id</th>
-                <th className="text-center">Medicine Name </th>
-                <th className="text-center">Edit/Delete</th>
-              </tr>
-            </thead>
-        <tbody>
-          {
-            product.length > 0 ? (
-
-              product.map((item, i) => {
-                return (<tr key={i}>
-
-                  <td className="text-center">{i + 1}</td>
-                  <td className="text-center">{item.id}</td>
-                  <td className="text-center">{item.name}</td>
-                  <td className="text-center">
-                    <button onClick={()=>handleNavigateData(item)} className="bg-warning px-3 text-uppercase text-white rounded border border-0">Update</button>
-                  </td>  
-                </tr>
-                )
-              }
-              )
-            )
-              : (
-                <tr>
-                  <td colSpan="3" className="text-center">
-                    No Data Available
+      <div className="table-responsive-rf">
+        <table className="table-rf">
+          <thead>
+            <tr>
+              <th style={{ width: 50 }}>Seq</th>
+              <th>Medicine Id</th>
+              <th>Medicine Name</th>
+              <th style={{ width: 140 }}>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {product.length > 0 ? (
+              product.map((item, i) => (
+                <tr key={i}>
+                  <td>{i + 1}</td>
+                  <td>{item.id}</td>
+                  <td>{item.name}</td>
+                  <td>
+                    <button className="btn-rf btn-outline-rf btn-sm" onClick={() => handleNavigateData(item)}>
+                      Update
+                    </button>
                   </td>
                 </tr>
-              )
-          }
-        </tbody>
-      </table>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={4} className="text-center py-4">
+                  <div className="empty-state-rf" style={{ padding: 1 }}>
+                    <i className="bi bi-box"></i>
+                    <p className="mb-0">No products found</p>
+                  </div>
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
-
-       
-        
-    </div>)
+  );
 }

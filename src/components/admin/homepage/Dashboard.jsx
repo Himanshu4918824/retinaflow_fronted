@@ -4,22 +4,25 @@ import Patient from "./Patient";
 import PatientHistory from "./PatientHistory";
 import { useContext } from "react";
 import MainContext from "../../../context/MainContext";
-import { useParams } from "react-router-dom";
-// import Header from "./Header";
-import { useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import PrintHeader from "./PrintHeader";
+import "./MainPrint.css";
 
-import "./MainPrint.css"
+export default function DashBoard() {
+  const navigate = useNavigate();
 
-export default function DashBoard() 
-{
-  const navigate = useNavigate()
-
-
-  const { patientData, getPatientData, SetP_id, SetAid, DoctorDetail, getDoctorsDetail, changeStatus, getAptStatus } = useContext(MainContext);
+  const {
+    patientData,
+    getPatientData,
+    SetP_id,
+    SetAid,
+    DoctorDetail,
+    getDoctorsDetail,
+    changeStatus,
+    getAptStatus,
+  } = useContext(MainContext);
   const { id, Aid } = useParams();
   const [status, setStatus] = useState("");
-
 
   const [printModalOpen, setPrintModalOpen] = useState(false);
   const [selectedPrintFields, setSelectedPrintFields] = useState({
@@ -41,11 +44,9 @@ export default function DashBoard()
   const openPrintModal = () => setPrintModalOpen(true);
   const closePrintModal = () => setPrintModalOpen(false);
 
-
   const togglePrintField = (field) => {
     setSelectedPrintFields((prev) => ({ ...prev, [field]: !prev[field] }));
   };
-
 
   const handlePrint = () => {
     if (!Object.values(selectedPrintFields).some(Boolean)) return;
@@ -55,64 +56,38 @@ export default function DashBoard()
     }, 200);
   };
 
-
   useEffect(() => {
     getPatientData(`patient/v1/patient/${id}/${Aid}`);
-    getDoctorsDetail(localStorage.getItem('doctorId'));
-    SetP_id(id)
-    SetAid(Aid)
-    // console.log(patientData)
+    getDoctorsDetail(localStorage.getItem("doctorId"));
+    SetP_id(id);
+    SetAid(Aid);
     getAptStatus(Aid).then((status) => {
-      // console.log(status)
       setStatus(status.status);
     }).catch((e) => {
-      console.log(e)
-    })
-
-
+      console.log(e);
+    });
   }, [id, Aid]);
-  
 
   const refreshDashboard = () => {
     getPatientData(`patient/v1/patient/${id}/${Aid}`);
-    getDoctorsDetail(localStorage.getItem('doctorId'));
+    getDoctorsDetail(localStorage.getItem("doctorId"));
     getAptStatus(Aid).then((status) => {
       setStatus(status.status);
     }).catch((e) => {
-      console.log(e)
-    })
+      console.log(e);
+    });
   };
 
-
-
   let data = [
-    "send",
-    "History",
-    "Primary",
-    "Opto",
-    "Remakrs",
-    "Summary",
-    "Procedure",
-    "Proc. Summ.",
-    "Document",
-    "Post-Op",
-    "Prog.Note",
-    "IP Medicine",
-    "IOG Graphs",
-    "OC",
-    "OT Check",
-    "Drawing",
-    "Drawing Summ.",
-    "Template",
+    "send", "History", "Primary", "Opto", "Remakrs", "Summary", "Procedure",
+    "Proc. Summ.", "Document", "Post-Op", "Prog.Note", "IP Medicine",
+    "IOG Graphs", "OC", "OT Check", "Drawing", "Drawing Summ.", "Template",
     "T.C.",
   ];
 
   const showButton = () => {
     return data.map((item, i) => (
-      <button
-        key={i}
-        style={{ margin: 2, borderRadius: 5, background: "pink" }}
-      >
+      <button key={i} className="btn-rf btn-outline-rf btn-sm">
         {item}
       </button>
     ));
@@ -121,209 +96,141 @@ export default function DashBoard()
   const handleStatusChange = async (id, status) => {
     await changeStatus(id, status);
     refreshDashboard();
-  }
-
-
-
-
+  };
 
   return (
-    <div>
-      <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center' }} >
-
-        <button className="btn p-0 border-0 bg-transparent" style={{ position: "absolute", left: "6px", fontSize: 18, marginRight: 10, fontWeight: 600 }} onClick={() => navigate('/dash')} >
-          Back
-        </button>
-
-        Doctor Examination
-      </div>
-
-      <div className="print-only">
-        <PrintHeader Name={patientData.FullName} AppointmentNo={Aid.slice(-4)} MRDNo={patientData.id} Age={patientData.Age} DOB={patientData.Dob} Date={new Date().toLocaleDateString()} DrName={DoctorDetail.FullName} />
-      </div>
-
-
-      <div className="px-3">
-
-        <div className="row mb-2 mt-2">
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">Appointment No:</span>
-              <input type="text" className="form-control" disabled value={Aid || ""} />
-            </div>
-          </div>
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">MRD No.:</span>
-              <input type="text" className="form-control" disabled value={patientData.id || ""} />
-            </div>
-          </div>
-
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">Name</span>
-              <input type="text" className="form-control" disabled value={patientData.FullName || ""} />
-            </div>
-          </div>
-
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">Doctor</span>
-              <input type="text" className="form-control" disabled value={DoctorDetail.FullName || ""} />
-            </div>
-          </div>
-
-          <div className="col-xs-12 col-lg-1">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">Age</span>
-              <input type="text" className="form-control" disabled value={patientData.Age || ""} />
-            </div>
-          </div>
-
-          <div className="col-xs-12 col-lg-1">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">DOB:</span>
-              <input type="text" className="form-control" disabled value={patientData.Dob || ""} />
-            </div>
-          </div>
-
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">Reffered By:</span>
-              <input type="text" className="form-control" value={patientData.Reffered_by || "N/A"} disabled />
-            </div>
-          </div>
-
-
-
+    <div className="patient-record-page">
+      {/* Page header */}
+      <div className="d-flex flex-wrap align-items-center justify-between mb-4 gap-3">
+        <div className="flex flex-col">
+          <button
+            type="button"
+            className="btn-rf btn-ghost-rf btn-sm"
+            onClick={() => navigate("/maindashboard")}
+          >
+            <i className="bi bi-arrow-left"></i> Back
+          </button>
+          <h2 className="mb-1">Patient Record</h2>
+          <p className="muted small">
+            MRD: {patientData?.P_id || ""} &nbsp;|&nbsp; Appointment: {Aid || ""}
+          </p>
         </div>
 
-
-        <div id="printArea" className="row mb-3 mt-3">
-
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">Address</span>
-              <input type="text" className="form-control" disabled value={patientData.Address || ""} />
-            </div>
-          </div>
-
-
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">Last Visit Date:</span>
-              <input type="text" className="form-control" disabled value={patientData.Latest_Apt_Date} />
-            </div>
-          </div>
-
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group input-group-sm">
-              <span className="input-group-text">Send Where To:</span>
-
-              <select className="form-select" value={status} onChange={(e) => handleStatusChange(Aid, e.target.value)}>
-                <option value="Reception">Reception</option>
-                <option value='Refraction'>Refraction</option>
-                <option value="Consultation">Consultation</option>
-                <option value='Investigation'>Investigation</option>
-                <option value='Pharmacy'>Pharmacy</option>
-                <option value='Optical'>Optical</option>
-                <option value='Counselling'>Counselling</option>
-                <option value='Miscellaneous'>Miscellaneous</option>
-              </select>
-            </div>
-          </div>
-
-
-          <div className="col-xs-12 col-lg-4"></div>
-          
-          <div className="col-xs-12 col-lg-2">
-            <button className="btn btn-primary" onClick={openPrintModal}>
-              Print
-            </button>
-
-          </div>
-
+        <div className="input-group d-flex w-auto">
+          <label className="form-label small mb-0 me-2">Status</label>
+          <select
+            className="form-select"
+            value={status}
+            onChange={(e) => handleStatusChange(Aid, e.target.value)}
+            style={{ width: 170 }}
+          >
+            <option value="Reception">Reception</option>
+            <option value="Refraction">Refraction</option>
+            <option value="Consultation">Consultation</option>
+            <option value="Investigation">Investigation</option>
+            <option value="Pharmacy">Pharmacy</option>
+            <option value="Optical">Optical</option>
+            <option value="Councelling">Councelling</option>
+            <option value="Miscellaneous">Miscellaneous</option>
+          </select>
         </div>
 
-        {printModalOpen && (
-          <div className="modal show d-flex" tabIndex="-1">
-            <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: 520, width: '92%' }}>
-              <div className="modal-content">
-                <div className="modal-header">
-                  <h5 className="modal-title">Select Fields Which You Want To Print</h5>
-                  <button type="button" className="btn-close" onClick={closePrintModal}></button>
-                </div>
-                <div className="modal-body">
-                  {Object.entries(selectedPrintFields).map(([field, checked]) => (
-                    <div key={field} className="form-check" style={{ margin: 4 }}>
-                      <input
-                        className="form-check-input"
-                        type="checkbox"
-                        id={`${field}Check`}
-                        checked={checked}
-                        onChange={() => togglePrintField(field)}
-                      />
-                      <label className="form-check-label" htmlFor={`${field}Check`}>
-                        {field.charAt(0).toUpperCase() + field.slice(1)}
-                      </label>
-                    </div>
-                  ))}
-                </div>
-                <div className="modal-footer">
-                  <button type="button" className="btn btn-secondary" onClick={closePrintModal}>
-                    Cancel
-                  </button>
-                  <button type="button" className="btn btn-success" onClick={handlePrint} disabled={!Object.values(selectedPrintFields).some(Boolean)}>
-                    Print
-                  </button>
-                </div>
+        <div className="d-flex align-items-center gap-2">
+          <span className={`badge-rf ${statusBadge(status)}`}>{status}</span>
+          <button className="btn-rf btn-outline-rf" onClick={openPrintModal}>
+            <i className="bi bi-printer"></i> Print
+          </button>
+        </div>
+      </div>
+
+      {printModalOpen && (
+        <div className="modal-overlay-rf" onClick={closePrintModal}>
+          <div className="modal-rf" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header-rf">
+              <h5>Select Fields Which You Want To Print</h5>
+              <button className="btn-close-rf" onClick={closePrintModal}>
+                &times;
+              </button>
+            </div>
+            <div className="modal-body-rf">
+              <div className="grid-rf grid-cols-lg gap-2">
+                {Object.entries(selectedPrintFields).map(([field, checked]) => (
+                  <label
+                    key={field}
+                    className="form-check d-block cursor-pointer"
+                  >
+                    <input
+                      className="form-check-input"
+                      type="checkbox"
+                      id={`${field}Check`}
+                      checked={checked}
+                      onChange={() => togglePrintField(field)}
+                    />
+                    <span className="form-check-label">
+                      {field.charAt(0).toUpperCase() + field.slice(1)}
+                    </span>
+                  </label>
+                ))}
               </div>
             </div>
-          </div>
-        )}
-
-
-        
-        {/* <div className="row mb-3 mt-3">
-          <div className="col-xs-12 col-lg-2">
-            <div className="input-group">
-              <span className="input-group-text">State</span>
-              <input type="text" className="form-control" disabled value={patientData.State} />
+            <div className="modal-footer-rf">
+              <button
+                type="button"
+                className="btn-rf btn-ghost-rf"
+                onClick={closePrintModal}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn-rf btn-success-rf"
+                onClick={handlePrint}
+                disabled={!Object.values(selectedPrintFields).some(Boolean)}
+              >
+                Print
+              </button>
             </div>
           </div>
+        </div>
+      )}
 
-          <div className="col-xs-12 col-lg-3">
-            <div className="input-group">
-              <span className="input-group-text">Reg.Dt:</span>
-              <input type="text" className="form-control" disabled value={patientData.RegDt} />
-            </div>
-          </div>
-        </div> */}
+      {/* Quick action buttons */}
+      <div className="mb-4 flex flex-wrap gap-2">
+        {showButton()}
+      </div>
 
-
-
-
-
-
-
-        {/* Components in 3 columns */}
-        <div className="row">
-
-          <div className="col-lg-4 col-sm-12">
-            <DoctorConcern onRefresh={refreshDashboard} selectedPrintFields={selectedPrintFields} />
-          </div>
-
-          <div className="col-lg-4 col-sm-12 patient-history-column">
-            <PatientHistory onRefresh={refreshDashboard} selectedPrintFields={selectedPrintFields} />
-          </div>
-
-          <div className="col-lg-4 col-sm-12">
-            <Patient onRefresh={refreshDashboard} selectedPrintFields={selectedPrintFields} />
-          </div>
-
+      {/* Components in 3 columns */}
+      <div className="grid-rf grid-cols-lg gap-4">
+        <div className="card-rf">
+          <DoctorConcern
+            onRefresh={refreshDashboard}
+            selectedPrintFields={selectedPrintFields}
+          />
+        </div>
+        <div className="card-rf">
+          <PatientHistory
+            onRefresh={refreshDashboard}
+            selectedPrintFields={selectedPrintFields}
+          />
+        </div>
+        <div className="card-rf">
+          <Patient
+            onRefresh={refreshDashboard}
+            selectedPrintFields={selectedPrintFields}
+          />
         </div>
       </div>
     </div>
-
   );
+}
+
+function statusBadge(status) {
+  switch ((status || "").toLowerCase()) {
+    case "consultation": return "bg-info-rf text-white";
+    case "refraction": return "bg-primary-rf text-white";
+    case "investigation": return "bg-warning-rf text-white";
+    case "pharmacy": return "bg-success-rf text-white";
+    case "reception": return "bg-secondary-rf text-white";
+    default: return "bg-light-rf text-secondary";
+  }
 }
