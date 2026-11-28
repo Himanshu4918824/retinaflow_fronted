@@ -45,7 +45,7 @@ export default function Anterior({ onClose, onRefresh, index }) {
   const [id, setId] = useState("");
 
   useEffect(() => {
-    const data = anterior[index];
+    const data = anterior[index] || anterior[0];
     setId(data?.id || "");
     setLeftAngles(data?.L_Angles || "");
     setLeftAnteriorChamber(data?.L_Anterior_chamber || "");
@@ -60,7 +60,6 @@ export default function Anterior({ onClose, onRefresh, index }) {
     setLeftNCT(data?.L_Intraocular_pressure_NCT || "");
     setLeftTonopen(data?.L_Intraocular_pressure_Tonopen || "");
     setLeftPupil(data?.L_Iris_pupil || "");
-    setLeftLacrimalPunctum(data?.L_Lacrimal_punctum || "");
     setLeftLacrimalSyringing(data?.L_Lacrimal_syringing || "");
     setLeftLens(data?.L_Lens || "");
     setLeftOrbit(data?.L_Orbit || "");
@@ -219,7 +218,7 @@ export default function Anterior({ onClose, onRefresh, index }) {
 
   return (
     <div className="modal-overlay-rf" onClick={onClose}>
-      <div className="modal-rf" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-rf modal-lg-rf" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header-rf">
           <h5>Anterior Segment</h5>
           <button className="btn-close-rf" onClick={onClose}>

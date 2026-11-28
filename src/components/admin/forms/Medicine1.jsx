@@ -443,14 +443,9 @@ export default function Medicine1({ onClose, onRefresh, index })
 
   return (
     <div>
-
-      <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: 'flex', alignItems: 'center', justifyContent: 'center', height: '20' }} >
-        Add Medicine
-      </div>
-
-      <div className="row">
-        <div className="col-12 mb-2">
-          <div style={{ fontSize: 16, fontWeight: 'bold', margin: 3, marginLeft: 10 }}>Choose Template</div>
+      <div className="row mb-3">
+        <div className="col-12">
+          <label className="form-label">Choose Template</label>
           <select className="form-select selectpicker"
             data-live-search="true"
             value={templateData?.id || ''}
@@ -791,25 +786,14 @@ export default function Medicine1({ onClose, onRefresh, index })
             </table>
           </div>
 
-          <div className="row">
+          <div className="d-flex flex-wrap gap-2 justify-content-end mt-3">
+            <button onClick={resetData} type="button" className="btn-rf btn-ghost-rf">Reset</button>
+            <button type="button" onClick={handleCreateTemplate} className="btn-rf btn-outline-rf">Create Template</button>
             {index !== undefined && index !== null ? (
-              <div className="col-lg-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <button onClick={handleEditData} type="reset" className="btn btn-primary">Update</button>
-              </div>
+              <button onClick={handleEditData} type="button" className="btn-rf btn-primary-rf">Update</button>
             ) : (
-              <div className="col-lg-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <button onClick={handleSave} type="button" className="btn btn-primary">Save</button>
-              </div>
+              <button onClick={handleSave} type="button" className="btn-rf btn-primary-rf">Save</button>
             )}
-
-            <div className="col-lg-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <button onClick={resetData} type="button" className="btn btn-primary">Cancel</button>
-            </div>
-
-            <div className="col-lg-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <button type="submit" onClick={handleCreateTemplate} className="btn btn-primary">Create Templeate</button>
-            </div>
-
           </div>
 
 

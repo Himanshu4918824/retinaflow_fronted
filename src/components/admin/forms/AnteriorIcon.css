@@ -1,57 +1,51 @@
-.container {
-    text-align: center;
-    font-family: sans-serif;
-    padding: 20px;
-    background-color: #f0f0f0;
-    min-height: 100vh;
+.drawing-workspace {
+  text-align: center;
+  font-family: inherit;
+  padding: 0.75rem;
+  background-color: var(--rf-bg-body, #f4f6f9);
+  border-radius: var(--rf-radius-md, 0.75rem);
 }
 
-.toolbox {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 10px;
-    background: white;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.drawing-workspace .toolbox {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  background: var(--rf-bg-surface, #ffffff);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rf-border, #e2e8f0);
+  border-radius: var(--rf-radius, 0.5rem);
+  box-shadow: var(--rf-shadow-sm);
 }
 
-button {
-    padding: 8px 15px;
-    cursor: pointer;
-    border: none;
-    border-radius: 4px;
-    background-color: #ddd;
-    font-weight: bold;
+.drawing-workspace .save-btn {
+  background-color: var(--rf-success, #15803d);
+  color: #ffffff;
 }
 
-.save-btn {
-    background-color: #4CAF50;
-    color: white;
+.drawing-workspace .load-btn {
+  background-color: var(--rf-info, #0891b2);
+  color: #ffffff;
 }
 
-.load-btn {
-    background-color: #2196F3;
-    color: white;
+.drawing-workspace canvas {
+  cursor: crosshair;
+  border-radius: var(--rf-radius, 0.5rem);
+  box-shadow: var(--rf-shadow);
+  max-width: 100%;
 }
 
-canvas {
-    cursor: crosshair;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.drawing-workspace .canvas-eraser {
+  cursor: none;
 }
 
-.canvas-eraser {
-    cursor: none;
-    /* hide default cursor */
-}
-
-.cursor-circle {
-    position: fixed;
-    border: 2px solid red;
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: 99999;
+.drawing-workspace .cursor-circle {
+  position: fixed;
+  border: 2px solid var(--rf-danger, #dc2626);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 99999;
 }

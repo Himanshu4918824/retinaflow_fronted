@@ -132,29 +132,31 @@ export default function Vision({ onClose, onRefresh, index }) {
     onRefresh();
   }
 
-  const eyeTable = (label, rightVal, setRight, leftVal, setLeft, rows) => (
+  const eyeTable = (label, rows) => (
     <div className="mb-3">
       <label className="form-label fw-medium">{label}</label>
-      <table className="table-rf">
-        <thead>
-          <tr><th style={{ width: 200 }}>Test</th><th>Right Eye</th><th>Left Eye</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i}>
-              <td><i>{r.label}</i></td>
-              <td><input value={r.right} onChange={(e) => setRight(e.target.value)} type="text" className="form-control form-control-sm" /></td>
-              <td><input value={r.left} onChange={(e) => setLeft(e.target.value)} type="text" className="form-control form-control-sm" /></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="table-responsive-rf">
+        <table className="table-rf">
+          <thead>
+            <tr><th style={{ width: 220 }}>Test</th><th>Right Eye (OD)</th><th>Left Eye (OS)</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i}>
+                <td><i>{r.label}</i></td>
+                <td><input value={r.right} onChange={(e) => r.setRight(e.target.value)} type="text" className="form-control form-control-sm" /></td>
+                <td><input value={r.left} onChange={(e) => r.setLeft(e.target.value)} type="text" className="form-control form-control-sm" /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 
   return (
     <div className="modal-overlay-rf" onClick={onClose}>
-      <div className="modal-rf" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-rf modal-lg-rf" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header-rf">
           <h5>Vision Test</h5>
           <button className="btn-close-rf" onClick={onClose}>
@@ -162,29 +164,19 @@ export default function Vision({ onClose, onRefresh, index }) {
           </button>
         </div>
         <div className="modal-body-rf">
-          {eyeTable(
-            "Distance",
-            unaidedRight, setUnaidedRight,
-            unaidedLeft, setUnaidedLeft,
-            [
-              { label: "Unaided", right: unaidedRight, left: unaidedLeft },
-              { label: "With Pin Hole", right: pinHoleRight, left: pinHoleLeft },
-              { label: "With CT", right: cTRight, left: cTLeft },
-              { label: "With PMT", right: pMTRight, left: pMTLeft },
-              { label: "With Previous Glasses", right: glassesRight, left: glassesLeft },
-              { label: "With Current Subjective", right: subjectiveRight, left: subjectiveLeft },
-            ]
-          )}
-          {eyeTable(
-            "Near",
-            nearUnaidedRight, setNearUnaidedRight,
-            nearUnaidedLeft, setNearUnaidedLeft,
-            [
-              { label: "Unaided", right: nearUnaidedRight, left: nearUnaidedLeft },
-              { label: "With Previous Glasses", right: nearGlassesRight, left: nearGlassesLeft },
-              { label: "With Current Subjective", right: nearSubjectiveRight, left: nearSubjectiveLeft },
-            ]
-          )}
+          {eyeTable("Distance", [
+            { label: "Unaided", right: unaidedRight, left: unaidedLeft, setRight: setUnaidedRight, setLeft: setUnaidedLeft },
+            { label: "With Pin Hole", right: pinHoleRight, left: pinHoleLeft, setRight: setPinHoleRight, setLeft: setPinHoleLeft },
+            { label: "With CT", right: cTRight, left: cTLeft, setRight: setCTRight, setLeft: setCTLeft },
+            { label: "With PMT", right: pMTRight, left: pMTLeft, setRight: setPMTRight, setLeft: setPMTLeft },
+            { label: "With Previous Glasses", right: glassesRight, left: glassesLeft, setRight: setGlassesRight, setLeft: setGlassesLeft },
+            { label: "With Current Subjective", right: subjectiveRight, left: subjectiveLeft, setRight: setSubjectiveRight, setLeft: setSubjectiveLeft },
+          ])}
+          {eyeTable("Near", [
+            { label: "Unaided", right: nearUnaidedRight, left: nearUnaidedLeft, setRight: setNearUnaidedRight, setLeft: setNearUnaidedLeft },
+            { label: "With Previous Glasses", right: nearGlassesRight, left: nearGlassesLeft, setRight: setNearGlassesRight, setLeft: setNearGlassesLeft },
+            { label: "With Current Subjective", right: nearSubjectiveRight, left: nearSubjectiveLeft, setRight: setNearSubjectiveRight, setLeft: setNearSubjectiveLeft },
+          ])}
         </div>
         <div className="modal-footer-rf">
           <button type="button" className="btn-rf btn-ghost-rf" onClick={onClose}>Cancel</button>

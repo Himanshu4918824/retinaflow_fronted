@@ -96,8 +96,8 @@ html, body, #root {
   background: var(--rf-bg-body);
   color: var(--rf-text-primary);
   font-family:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    "Figtree", "Noto Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 0.9375rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -536,6 +536,12 @@ textarea.form-control {
   display: flex;
   flex-direction: column;
   animation: modalIn 0.25s ease;
+}
+.modal-rf.modal-lg-rf {
+  max-width: 860px;
+}
+.modal-rf.modal-xl-rf {
+  max-width: 1120px;
 }
 @keyframes modalIn {
   from { opacity: 0; transform: translateY(14px) scale(0.98); }

@@ -423,12 +423,8 @@ export default function Surgery({ index, onRefresh, onClose }) {
 
   return (
     <div>
-      <div style={{ background: "lightgrey", width: "100%", fontWeight: "bold", display: "flex", alignItems: "center", justifyContent: "center", height: 20 }}>
-        Add Surgery
-      </div>
-
       <div style={{ width: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <div style={{ width: "100%", margin: 10, padding: 10, borderRadius: 10 }}>
+        <div style={{ width: "100%" }}>
 
           {/* ✅ overflow visible so portal isn't clipped */}
           <div style={{ overflowX: "auto", overflowY: "visible" }}>
@@ -480,26 +476,13 @@ export default function Surgery({ index, onRefresh, onClose }) {
             </table>
           </div>
 
-          <div className="row" style={{ marginTop: 10 }}>
-             {!isEditMode && (
-            <div className="col-lg-6" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <button onClick={handleSave} type="button" className="btn btn-primary">Save</button>
-            </div>
-              )}
-
-            <div className="col-lg-6" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <button onClick={resetData} type="button" className="btn btn-primary">Cancel</button>
-            </div>
-
-             {isEditMode && (
-            <div className="col-lg-6" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <button onClick={handleEditData} type="button" className="btn btn-primary">Edit</button>
-            </div>
-              )}
-
-           {/* <div className="col-lg-3" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <button type="submit" className="btn btn-primary">Create Template</button>
-            </div> */}
+          <div className="d-flex flex-wrap gap-2 justify-content-end mt-3">
+            <button onClick={resetData} type="button" className="btn-rf btn-ghost-rf">Reset</button>
+            {isEditMode ? (
+              <button onClick={handleEditData} type="button" className="btn-rf btn-primary-rf">Update</button>
+            ) : (
+              <button onClick={handleSave} type="button" className="btn-rf btn-primary-rf">Save</button>
+            )}
           </div>
 
         </div>

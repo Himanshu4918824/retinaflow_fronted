@@ -237,7 +237,7 @@ const AnteriorIcon = () => {
   };
 
   return (
-    <div className="main-wrapper">
+    <div className="drawing-workspace">
       <div className="toolbox">
         <button onClick={() => changeStrokeColor("red")} className="btn btn-danger btn-sm">Red</button>
         <button onClick={() => changeStrokeColor("blue")} className="btn btn-primary btn-sm">Blue</button>

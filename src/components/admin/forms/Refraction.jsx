@@ -152,7 +152,7 @@ export default function Refraction({ onClose, onRefresh, index }) {
 
   return (
     <div className="modal-overlay-rf" onClick={onClose}>
-      <div className="modal-rf" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-rf modal-lg-rf" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header-rf">
           <h5>Refraction</h5>
           <button className="btn-close-rf" onClick={onClose}>
